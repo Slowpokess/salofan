@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Мемкоїн на bonding curve (спрощена копія моделі pump.fun)
+model Token {
+  id            String   @id @default(cuid())
+  name          String
+  symbol        String   @unique
+  description   String?
+  creator       String // псевдонім/адреса creator-а
+  avatarSeed    String // сід для генерації градієнтного аватара
+  // Резерви bonding curve
+  virtualSol    Float    @default(30) // віртуальні SOL резерви
+  virtualTokens Float    @default(1073000000) // віртуальні резерви токенів
+  realSol       Float    @default(0) // реальні SOL, зібрані на кривій
+  totalVolume   Float    @default(0) // сумарний обіг у SOL
+  graduated     Boolean  @default(false) // перейшов на DEX
+  createdAt     DateTime @default(now())
+  trades        Trade[]
+
+  @@map("tokens")
+}
+
+// Окрема угода купівлі/продажу
+model Trade {
+  id          String   @id @default(cuid())
+  tokenId     String
+  token       Token    @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  type        String // "buy" | "sell"
+  solAmount   Float // SOL за угоду
+  tokenAmount Float // токенів за угоду
+  priceSol    Float // ціна токена у SOL після угоди
+  trader      String // хто здійснив угоду
+  isBot       Boolean  @default(false) // угода від ринкового симулятора
+  createdAt   DateTime @default(now())
+
+  @@index([tokenId, createdAt])
+  @@map("trades")
+}
+
+model ChainLaunch {
+  mint        String   @id
+  cluster     String
+  protocol    String   @default("raydium")
+  creator     String
+  name        String
+  symbol      String
+  description String
+  image       String?
+  published   Boolean  @default(false)
+  metadataVersion String @default("v1")
+  migrationStatus String @default("bonding_curve")
+  createdAt   DateTime @default(now())
+
+  @@index([cluster, published, createdAt])
+}
+
+model ChainTrade {
+  id          String   @id @default(cuid())
+  signature   String   @unique
+  mint        String
+  pool        String
+  protocol    String   @default("raydium")
+  cluster     String   @default("devnet")
+  type        String
+  trader      String
+  solAmount   Float
+  tokenAmount Float
+  priceSol    Float
+  slot        Int
+  blockTime   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([mint, blockTime])
+}
+
+model ChainCandle {
+  id            String   @id @default(cuid())
+  mint          String
+  intervalStart DateTime
+  open          Float
+  high          Float
+  low           Float
+  close         Float
+  volumeSol     Float
+  volumeTokens  Float
+  tradeCount    Int      @default(0)
+
+  @@unique([mint, intervalStart])
+  @@index([mint, intervalStart])
+}
+
+model ChainMarketState {
+  mint           String   @id
+  pool           String?
+  protocol       String   @default("raydium")
+  migrationStatus String  @default("bonding_curve")
+  beforeSignature String?
+  historyComplete Boolean  @default(false)
+  updatedAt      DateTime @updatedAt
+}

@@ -1,0 +1,21 @@
+services:
+  salofan:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SALOFAN_CLUSTER: ${NEXT_PUBLIC_SALOFAN_CLUSTER:-devnet}
+        NEXT_PUBLIC_SOLANA_RPC_URL: ${NEXT_PUBLIC_SOLANA_RPC_URL:-https://api.devnet.solana.com}
+        NEXT_PUBLIC_SALOFAN_ORIGIN: ${NEXT_PUBLIC_SALOFAN_ORIGIN:-http://localhost:3000}
+        NEXT_PUBLIC_SALOFAN_PLATFORM: ${NEXT_PUBLIC_SALOFAN_PLATFORM:-}
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: file:/app/data/salofan.db
+      NEXT_PUBLIC_SALOFAN_CLUSTER: devnet
+    volumes:
+      - salofan-data:/app/data
+
+volumes:
+  salofan-data:

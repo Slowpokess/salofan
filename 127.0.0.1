@@ -1,0 +1,19 @@
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.50.16:3000
+- Environments: .env
+✓ Ready in 557ms
+⚠ Warning: Next.js ignored package-lock.json in /Users/macbook because it is outside the current Git repository (/Users/macbook/Documents).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.ts took 50ms
+
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+(node:7161) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ GET / 200 in 793ms (next.js: 191ms, application-code: 602ms)
+prisma:query SELECT `main`.`ChainLaunch`.`mint`, `main`.`ChainLaunch`.`creator`, `main`.`ChainLaunch`.`name`, `main`.`ChainLaunch`.`symbol`, `main`.`ChainLaunch`.`description`, `main`.`ChainLaunch`.`image` FROM `main`.`ChainLaunch` WHERE (`main`.`ChainLaunch`.`cluster` = ? AND `main`.`ChainLaunch`.`published` = ?) ORDER BY `main`.`ChainLaunch`.`createdAt` DESC LIMIT ? OFFSET ?
+ GET /api/launches 200 in 258ms (next.js: 141ms, application-code: 117ms)
+prisma:query SELECT 1
+prisma:query SELECT `main`.`ChainLaunch`.`mint`, `main`.`ChainLaunch`.`creator`, `main`.`ChainLaunch`.`name`, `main`.`ChainLaunch`.`symbol`, `main`.`ChainLaunch`.`description`, `main`.`ChainLaunch`.`image` FROM `main`.`ChainLaunch` WHERE (`main`.`ChainLaunch`.`cluster` = ? AND `main`.`ChainLaunch`.`published` = ?) ORDER BY `main`.`ChainLaunch`.`createdAt` DESC LIMIT ? OFFSET ?
+ GET /api/launches 200 in 10ms (next.js: 1.8ms, application-code: 9ms)
